@@ -69,9 +69,9 @@
            <div itemprop="articleBody">
              
   <h1>Source code for kaken_api.models</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Data models for the KAKEN API client.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Union</span>
@@ -82,7 +82,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.KakenApiResponse">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">KakenApiResponse</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Base class for KAKEN API responses.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Base class for KAKEN API responses."""</span>
     
     <span class="n">raw_data</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
     <span class="n">total_results</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -95,7 +95,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.Institution">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Institution</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Institution information.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Institution information."""</span>
     
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">code</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -107,7 +107,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.Department">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Department</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Department information.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Department information."""</span>
     
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">code</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span></div>
@@ -118,7 +118,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.JobTitle">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">JobTitle</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Job title information.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Job title information."""</span>
     
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">code</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span></div>
@@ -129,7 +129,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.Affiliation">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Affiliation</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Affiliation information.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Affiliation information."""</span>
     
     <span class="n">institution</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Institution</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">department</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Department</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -143,7 +143,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.PersonName">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">PersonName</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Person name information.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Person name information."""</span>
     
     <span class="n">full_name</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">family_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -157,7 +157,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.Researcher">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Researcher</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Researcher information.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Researcher information."""</span>
     
     <span class="nb">id</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">PersonName</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -167,8 +167,8 @@
     <span class="n">jglobal_id</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">researchmap_id</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">orcid</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">projects</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="s1">&#39;Project&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
-    <span class="n">products</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="s1">&#39;Product&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">projects</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="s1">'Project'</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">products</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="s1">'Product'</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
     <span class="n">raw_data</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
 
 
@@ -177,7 +177,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.ResearcherRole">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">ResearcherRole</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Researcher role information.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Researcher role information."""</span>
     
     <span class="n">researcher</span><span class="p">:</span> <span class="n">Researcher</span>
     <span class="n">role</span><span class="p">:</span> <span class="nb">str</span>
@@ -189,7 +189,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.Category">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Category</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Category information.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Category information."""</span>
     
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -201,7 +201,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.Field">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Field</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Field information.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Field information."""</span>
     
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -214,7 +214,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.Keyword">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Keyword</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Keyword information.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Keyword information."""</span>
     
     <span class="n">text</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">language</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span></div>
@@ -225,7 +225,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.ProjectStatus">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">ProjectStatus</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Project status information.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Project status information."""</span>
     
     <span class="n">status_code</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">date</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -237,7 +237,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.PeriodOfAward">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">PeriodOfAward</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Period of award information.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Period of award information."""</span>
     
     <span class="n">start_date</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">end_date</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -250,13 +250,13 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.AwardAmount">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">AwardAmount</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Award amount information.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Award amount information."""</span>
     
     <span class="n">total_cost</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">direct_cost</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">indirect_cost</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">fiscal_year</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">currency</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;JPY&quot;</span>
+    <span class="n">currency</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"JPY"</span>
     <span class="n">planned</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span></div>
 
 
@@ -265,7 +265,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.Project">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Project</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Project information.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Project information."""</span>
     
     <span class="nb">id</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">award_number</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -290,7 +290,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.ProductIdentifier">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">ProductIdentifier</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Product identifier information.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Product identifier information."""</span>
     
     <span class="nb">type</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">value</span><span class="p">:</span> <span class="nb">str</span>
@@ -302,7 +302,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.ProductAuthor">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">ProductAuthor</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Product author information.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Product author information."""</span>
     
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">sequence</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -314,7 +314,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.Product">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Product</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Product information.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Product information."""</span>
     
     <span class="nb">id</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="nb">type</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -343,7 +343,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.ProjectsResponse">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">ProjectsResponse</span><span class="p">(</span><span class="n">KakenApiResponse</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Response for projects search.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Response for projects search."""</span>
     
     <span class="n">projects</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Project</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span></div>
 
@@ -353,7 +353,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.ResearchersResponse">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">ResearchersResponse</span><span class="p">(</span><span class="n">KakenApiResponse</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Response for researchers search.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Response for researchers search."""</span>
     
     <span class="n">researchers</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Researcher</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span></div>
 
@@ -363,7 +363,7 @@
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.models.ProductsResponse">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">ProductsResponse</span><span class="p">(</span><span class="n">KakenApiResponse</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Response for products search.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Response for products search."""</span>
     
     <span class="n">products</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Product</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span></div>
 

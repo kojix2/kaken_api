@@ -69,9 +69,9 @@
            <div itemprop="articleBody">
              
   <h1>Source code for kaken_api.api.projects</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Projects API module for the KAKEN API client.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">urllib.parse</span>
@@ -105,16 +105,16 @@
 <div class="viewcode-block" id="ProjectsAPI">
 <a class="viewcode-back" href="../../../source/kaken_api.api.html#kaken_api.api.projects.ProjectsAPI">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ProjectsAPI</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;API client for KAKEN projects.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""API client for KAKEN projects."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">session</span><span class="p">:</span> <span class="n">requests</span><span class="o">.</span><span class="n">Session</span><span class="p">,</span> <span class="n">app_id</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the ProjectsAPI.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            session: The requests session.</span>
 <span class="sd">            app_id: The application ID for the KAKEN API.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">session</span> <span class="o">=</span> <span class="n">session</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">app_id</span> <span class="o">=</span> <span class="n">app_id</span>
 
@@ -146,7 +146,7 @@
         <span class="n">sort_order</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ProjectsResponse</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Search for projects.</span>
 
 <span class="sd">        Args:</span>
@@ -176,7 +176,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            ProjectsResponse: The search response.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Validate parameters</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">keyword</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">([</span>
             <span class="n">project_title</span><span class="p">,</span> <span class="n">project_number</span><span class="p">,</span> <span class="n">project_type</span><span class="p">,</span> <span class="n">research_category</span><span class="p">,</span>
@@ -184,42 +184,42 @@
             <span class="n">grant_period_to</span><span class="p">,</span> <span class="n">total_grant_amount</span><span class="p">,</span> <span class="n">project_status</span><span class="p">,</span> <span class="n">researcher_name</span><span class="p">,</span>
             <span class="n">researcher_institution</span><span class="p">,</span> <span class="n">researcher_number</span><span class="p">,</span> <span class="n">researcher_role</span>
         <span class="p">]):</span>
-            <span class="k">raise</span> <span class="n">KakenApiRequestError</span><span class="p">(</span><span class="s2">&quot;Either keyword or at least one search parameter must be provided.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">KakenApiRequestError</span><span class="p">(</span><span class="s2">"Either keyword or at least one search parameter must be provided."</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">start_index</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">start_index</span> <span class="o">=</span> <span class="n">DEFAULT_START_INDEX</span>
 
         <span class="k">if</span> <span class="n">start_index</span> <span class="o">&gt;</span> <span class="n">MAX_PROJECTS_RESULTS</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">KakenApiRequestError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Start index cannot exceed </span><span class="si">{</span><span class="n">MAX_PROJECTS_RESULTS</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">KakenApiRequestError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Start index cannot exceed </span><span class="si">{</span><span class="n">MAX_PROJECTS_RESULTS</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">results_per_page</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">500</span><span class="p">):</span>
             <span class="n">results_per_page</span> <span class="o">=</span> <span class="n">DEFAULT_RESULTS_PER_PAGE</span>
 
         <span class="c1"># Build parameters</span>
         <span class="n">params</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;kw&quot;</span><span class="p">:</span> <span class="n">keyword</span><span class="p">,</span>
-            <span class="s2">&quot;rw&quot;</span><span class="p">:</span> <span class="n">results_per_page</span><span class="p">,</span>
-            <span class="s2">&quot;lang&quot;</span><span class="p">:</span> <span class="n">language</span><span class="p">,</span>
-            <span class="s2">&quot;st&quot;</span><span class="p">:</span> <span class="n">start_index</span><span class="p">,</span>
-            <span class="s2">&quot;format&quot;</span><span class="p">:</span> <span class="n">response_format</span><span class="p">,</span>
-            <span class="s2">&quot;qa&quot;</span><span class="p">:</span> <span class="n">project_title</span><span class="p">,</span>
-            <span class="s2">&quot;qb&quot;</span><span class="p">:</span> <span class="n">project_number</span><span class="p">,</span>
-            <span class="s2">&quot;c6&quot;</span><span class="p">:</span> <span class="n">join_values</span><span class="p">(</span><span class="n">ensure_list</span><span class="p">(</span><span class="n">project_type</span><span class="p">)),</span>
-            <span class="s2">&quot;qc&quot;</span><span class="p">:</span> <span class="n">research_category</span><span class="p">,</span>
-            <span class="s2">&quot;c7&quot;</span><span class="p">:</span> <span class="n">join_values</span><span class="p">(</span><span class="n">ensure_list</span><span class="p">(</span><span class="n">allocation_type</span><span class="p">)),</span>
-            <span class="s2">&quot;qd&quot;</span><span class="p">:</span> <span class="n">research_field</span><span class="p">,</span>
-            <span class="s2">&quot;qe&quot;</span><span class="p">:</span> <span class="n">institution</span><span class="p">,</span>
-            <span class="s2">&quot;s1&quot;</span><span class="p">:</span> <span class="n">grant_period_from</span><span class="p">,</span>
-            <span class="s2">&quot;s2&quot;</span><span class="p">:</span> <span class="n">grant_period_to</span><span class="p">,</span>
-            <span class="s2">&quot;o1&quot;</span><span class="p">:</span> <span class="n">grant_period_condition</span><span class="p">,</span>
-            <span class="s2">&quot;s3&quot;</span><span class="p">:</span> <span class="n">total_grant_amount</span><span class="p">,</span>
-            <span class="s2">&quot;c1&quot;</span><span class="p">:</span> <span class="n">join_values</span><span class="p">(</span><span class="n">ensure_list</span><span class="p">(</span><span class="n">project_status</span><span class="p">)),</span>
-            <span class="s2">&quot;qg&quot;</span><span class="p">:</span> <span class="n">researcher_name</span><span class="p">,</span>
-            <span class="s2">&quot;qh&quot;</span><span class="p">:</span> <span class="n">researcher_institution</span><span class="p">,</span>
-            <span class="s2">&quot;qm&quot;</span><span class="p">:</span> <span class="n">researcher_number</span><span class="p">,</span>
-            <span class="s2">&quot;c2&quot;</span><span class="p">:</span> <span class="n">join_values</span><span class="p">(</span><span class="n">ensure_list</span><span class="p">(</span><span class="n">researcher_role</span><span class="p">)),</span>
-            <span class="s2">&quot;od&quot;</span><span class="p">:</span> <span class="n">sort_order</span><span class="p">,</span>
-            <span class="s2">&quot;appid&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_id</span><span class="p">,</span>
+            <span class="s2">"kw"</span><span class="p">:</span> <span class="n">keyword</span><span class="p">,</span>
+            <span class="s2">"rw"</span><span class="p">:</span> <span class="n">results_per_page</span><span class="p">,</span>
+            <span class="s2">"lang"</span><span class="p">:</span> <span class="n">language</span><span class="p">,</span>
+            <span class="s2">"st"</span><span class="p">:</span> <span class="n">start_index</span><span class="p">,</span>
+            <span class="s2">"format"</span><span class="p">:</span> <span class="n">response_format</span><span class="p">,</span>
+            <span class="s2">"qa"</span><span class="p">:</span> <span class="n">project_title</span><span class="p">,</span>
+            <span class="s2">"qb"</span><span class="p">:</span> <span class="n">project_number</span><span class="p">,</span>
+            <span class="s2">"c6"</span><span class="p">:</span> <span class="n">join_values</span><span class="p">(</span><span class="n">ensure_list</span><span class="p">(</span><span class="n">project_type</span><span class="p">)),</span>
+            <span class="s2">"qc"</span><span class="p">:</span> <span class="n">research_category</span><span class="p">,</span>
+            <span class="s2">"c7"</span><span class="p">:</span> <span class="n">join_values</span><span class="p">(</span><span class="n">ensure_list</span><span class="p">(</span><span class="n">allocation_type</span><span class="p">)),</span>
+            <span class="s2">"qd"</span><span class="p">:</span> <span class="n">research_field</span><span class="p">,</span>
+            <span class="s2">"qe"</span><span class="p">:</span> <span class="n">institution</span><span class="p">,</span>
+            <span class="s2">"s1"</span><span class="p">:</span> <span class="n">grant_period_from</span><span class="p">,</span>
+            <span class="s2">"s2"</span><span class="p">:</span> <span class="n">grant_period_to</span><span class="p">,</span>
+            <span class="s2">"o1"</span><span class="p">:</span> <span class="n">grant_period_condition</span><span class="p">,</span>
+            <span class="s2">"s3"</span><span class="p">:</span> <span class="n">total_grant_amount</span><span class="p">,</span>
+            <span class="s2">"c1"</span><span class="p">:</span> <span class="n">join_values</span><span class="p">(</span><span class="n">ensure_list</span><span class="p">(</span><span class="n">project_status</span><span class="p">)),</span>
+            <span class="s2">"qg"</span><span class="p">:</span> <span class="n">researcher_name</span><span class="p">,</span>
+            <span class="s2">"qh"</span><span class="p">:</span> <span class="n">researcher_institution</span><span class="p">,</span>
+            <span class="s2">"qm"</span><span class="p">:</span> <span class="n">researcher_number</span><span class="p">,</span>
+            <span class="s2">"c2"</span><span class="p">:</span> <span class="n">join_values</span><span class="p">(</span><span class="n">ensure_list</span><span class="p">(</span><span class="n">researcher_role</span><span class="p">)),</span>
+            <span class="s2">"od"</span><span class="p">:</span> <span class="n">sort_order</span><span class="p">,</span>
+            <span class="s2">"appid"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_id</span><span class="p">,</span>
         <span class="p">}</span>
 
         <span class="c1"># Add additional parameters</span>
@@ -230,7 +230,7 @@
 
         <span class="k">try</span><span class="p">:</span>
             <span class="c1"># Make request</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Making request to </span><span class="si">{</span><span class="n">url</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Making request to </span><span class="si">{</span><span class="n">url</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
             <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
 
@@ -239,16 +239,16 @@
                 <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_xml_response</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="c1"># For now, we only support XML responses</span>
-                <span class="k">raise</span> <span class="n">KakenApiRequestError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported response format: </span><span class="si">{</span><span class="n">response_format</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="n">KakenApiRequestError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported response format: </span><span class="si">{</span><span class="n">response_format</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">except</span> <span class="n">requests</span><span class="o">.</span><span class="n">RequestException</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">response</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">e</span><span class="o">.</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">404</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="n">KakenApiNotFoundError</span><span class="p">(</span><span class="s2">&quot;Resource not found&quot;</span><span class="p">,</span> <span class="n">response</span><span class="o">=</span><span class="n">e</span><span class="o">.</span><span class="n">response</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="n">KakenApiRequestError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Request failed: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">response</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="s2">&quot;response&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span></div>
+                <span class="k">raise</span> <span class="n">KakenApiNotFoundError</span><span class="p">(</span><span class="s2">"Resource not found"</span><span class="p">,</span> <span class="n">response</span><span class="o">=</span><span class="n">e</span><span class="o">.</span><span class="n">response</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">KakenApiRequestError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Request failed: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">response</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="s2">"response"</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_parse_xml_response</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">content</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ProjectsResponse</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Parse XML response.</span>
 
 <span class="sd">        Args:</span>
@@ -256,15 +256,15 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            ProjectsResponse: The parsed response.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="c1"># Parse XML</span>
             <span class="n">root</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">fromstring</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
 
             <span class="c1"># Extract metadata</span>
-            <span class="n">total_results</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">&quot;totalResults&quot;</span><span class="p">)</span>
-            <span class="n">start_index</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">&quot;startIndex&quot;</span><span class="p">)</span>
-            <span class="n">items_per_page</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">&quot;itemsPerPage&quot;</span><span class="p">)</span>
+            <span class="n">total_results</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"totalResults"</span><span class="p">)</span>
+            <span class="n">start_index</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"startIndex"</span><span class="p">)</span>
+            <span class="n">items_per_page</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"itemsPerPage"</span><span class="p">)</span>
 
             <span class="c1"># Create response</span>
             <span class="n">response</span> <span class="o">=</span> <span class="n">ProjectsResponse</span><span class="p">(</span>
@@ -276,19 +276,19 @@
             <span class="p">)</span>
 
             <span class="c1"># Extract projects</span>
-            <span class="k">for</span> <span class="n">grant_award</span> <span class="ow">in</span> <span class="n">root</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="s2">&quot;.//grantAward&quot;</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">grant_award</span> <span class="ow">in</span> <span class="n">root</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="s2">".//grantAward"</span><span class="p">):</span>
                 <span class="n">project</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_project</span><span class="p">(</span><span class="n">grant_award</span><span class="p">)</span>
                 <span class="n">response</span><span class="o">.</span><span class="n">projects</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">project</span><span class="p">)</span>
 
             <span class="k">return</span> <span class="n">response</span>
 
         <span class="k">except</span> <span class="n">ET</span><span class="o">.</span><span class="n">ParseError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">KakenApiResponseError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Failed to parse XML response: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">KakenApiResponseError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Failed to parse XML response: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">KakenApiResponseError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Failed to process response: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">KakenApiResponseError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Failed to process response: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_parse_project</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">grant_award</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Project</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Parse project from XML element.</span>
 
 <span class="sd">        Args:</span>
@@ -296,20 +296,20 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Project: The parsed project.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># This is a simplified implementation</span>
         <span class="c1"># A complete implementation would parse all fields from the XML</span>
         <span class="n">project</span> <span class="o">=</span> <span class="n">Project</span><span class="p">(</span>
-            <span class="nb">id</span><span class="o">=</span><span class="n">grant_award</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;id&quot;</span><span class="p">),</span>
-            <span class="n">award_number</span><span class="o">=</span><span class="n">grant_award</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;awardNumber&quot;</span><span class="p">),</span>
-            <span class="n">project_type</span><span class="o">=</span><span class="n">grant_award</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;projectType&quot;</span><span class="p">),</span>
+            <span class="nb">id</span><span class="o">=</span><span class="n">grant_award</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">),</span>
+            <span class="n">award_number</span><span class="o">=</span><span class="n">grant_award</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"awardNumber"</span><span class="p">),</span>
+            <span class="n">project_type</span><span class="o">=</span><span class="n">grant_award</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"projectType"</span><span class="p">),</span>
             <span class="n">raw_data</span><span class="o">=</span><span class="n">ET</span><span class="o">.</span><span class="n">tostring</span><span class="p">(</span><span class="n">grant_award</span><span class="p">),</span>
         <span class="p">)</span>
 
         <span class="c1"># Parse title</span>
-        <span class="n">summary</span> <span class="o">=</span> <span class="n">grant_award</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">&quot;.//summary&quot;</span><span class="p">)</span>
+        <span class="n">summary</span> <span class="o">=</span> <span class="n">grant_award</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">".//summary"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">summary</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">title</span> <span class="o">=</span> <span class="n">summary</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">&quot;.//title&quot;</span><span class="p">)</span>
+            <span class="n">title</span> <span class="o">=</span> <span class="n">summary</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">".//title"</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">title</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">project</span><span class="o">.</span><span class="n">title</span> <span class="o">=</span> <span class="n">clean_text</span><span class="p">(</span><span class="n">title</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
 

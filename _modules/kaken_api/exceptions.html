@@ -69,15 +69,15 @@
            <div itemprop="articleBody">
              
   <h1>Source code for kaken_api.exceptions</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Exceptions for the KAKEN API client.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 
 <div class="viewcode-block" id="KakenApiError">
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.exceptions.KakenApiError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">KakenApiError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Base exception for all KAKEN API errors.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Base exception for all KAKEN API errors."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">response</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
@@ -89,7 +89,7 @@
 <div class="viewcode-block" id="KakenApiRequestError">
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.exceptions.KakenApiRequestError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">KakenApiRequestError</span><span class="p">(</span><span class="n">KakenApiError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exception raised when there is an error with the request.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Exception raised when there is an error with the request."""</span>
 
     <span class="k">pass</span></div>
 
@@ -98,7 +98,7 @@
 <div class="viewcode-block" id="KakenApiResponseError">
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.exceptions.KakenApiResponseError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">KakenApiResponseError</span><span class="p">(</span><span class="n">KakenApiError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exception raised when there is an error with the response.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Exception raised when there is an error with the response."""</span>
 
     <span class="k">pass</span></div>
 
@@ -107,7 +107,7 @@
 <div class="viewcode-block" id="KakenApiAuthError">
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.exceptions.KakenApiAuthError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">KakenApiAuthError</span><span class="p">(</span><span class="n">KakenApiError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exception raised when there is an authentication error.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Exception raised when there is an authentication error."""</span>
 
     <span class="k">pass</span></div>
 
@@ -116,7 +116,7 @@
 <div class="viewcode-block" id="KakenApiRateLimitError">
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.exceptions.KakenApiRateLimitError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">KakenApiRateLimitError</span><span class="p">(</span><span class="n">KakenApiError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exception raised when the API rate limit is exceeded.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Exception raised when the API rate limit is exceeded."""</span>
 
     <span class="k">pass</span></div>
 
@@ -125,7 +125,7 @@
 <div class="viewcode-block" id="KakenApiNotFoundError">
 <a class="viewcode-back" href="../../source/kaken_api.html#kaken_api.exceptions.KakenApiNotFoundError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">KakenApiNotFoundError</span><span class="p">(</span><span class="n">KakenApiError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exception raised when a resource is not found.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Exception raised when a resource is not found."""</span>
 
     <span class="k">pass</span></div>
 

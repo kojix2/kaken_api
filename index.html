@@ -90,7 +90,7 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">kaken_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">KakenApiClient</span>
 
 <span class="c1"># アプリケーションIDを指定して初期化</span>
-<span class="n">client</span> <span class="o">=</span> <span class="n">KakenApiClient</span><span class="p">(</span><span class="n">app_id</span><span class="o">=</span><span class="s2">&quot;your_app_id&quot;</span><span class="p">)</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">KakenApiClient</span><span class="p">(</span><span class="n">app_id</span><span class="o">=</span><span class="s2">"your_app_id"</span><span class="p">)</span>
 
 <span class="c1"># または、アプリケーションIDなしで初期化（一部の機能が制限される場合があります）</span>
 <span class="n">client</span> <span class="o">=</span> <span class="n">KakenApiClient</span><span class="p">()</span>
@@ -99,7 +99,7 @@
 <span class="n">client</span> <span class="o">=</span> <span class="n">KakenApiClient</span><span class="p">(</span><span class="n">use_cache</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
 <span class="c1"># カスタムキャッシュディレクトリを指定して初期化</span>
-<span class="n">client</span> <span class="o">=</span> <span class="n">KakenApiClient</span><span class="p">(</span><span class="n">cache_dir</span><span class="o">=</span><span class="s2">&quot;/path/to/cache&quot;</span><span class="p">)</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">KakenApiClient</span><span class="p">(</span><span class="n">cache_dir</span><span class="o">=</span><span class="s2">"/path/to/cache"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -111,7 +111,7 @@
 <span class="n">client</span> <span class="o">=</span> <span class="n">KakenApiClient</span><span class="p">(</span><span class="n">use_cache</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
 <span class="c1"># カスタムキャッシュディレクトリを指定</span>
-<span class="n">client</span> <span class="o">=</span> <span class="n">KakenApiClient</span><span class="p">(</span><span class="n">cache_dir</span><span class="o">=</span><span class="s2">&quot;/path/to/cache&quot;</span><span class="p">)</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">KakenApiClient</span><span class="p">(</span><span class="n">cache_dir</span><span class="o">=</span><span class="s2">"/path/to/cache"</span><span class="p">)</span>
 
 <span class="c1"># キャッシュをクリア</span>
 <span class="n">client</span><span class="o">.</span><span class="n">cache</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
@@ -121,53 +121,53 @@
 <section id="id7">
 <h3>研究課題の検索<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># キーワードで検索</span>
-<span class="n">projects</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">projects</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">keyword</span><span class="o">=</span><span class="s2">&quot;人工知能&quot;</span><span class="p">)</span>
+<span class="n">projects</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">projects</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">keyword</span><span class="o">=</span><span class="s2">"人工知能"</span><span class="p">)</span>
 
 <span class="c1"># 詳細な検索条件を指定</span>
 <span class="n">projects</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">projects</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
-    <span class="n">project_title</span><span class="o">=</span><span class="s2">&quot;深層学習&quot;</span><span class="p">,</span>
-    <span class="n">research_category</span><span class="o">=</span><span class="s2">&quot;基盤研究&quot;</span><span class="p">,</span>
+    <span class="n">project_title</span><span class="o">=</span><span class="s2">"深層学習"</span><span class="p">,</span>
+    <span class="n">research_category</span><span class="o">=</span><span class="s2">"基盤研究"</span><span class="p">,</span>
     <span class="n">grant_period_from</span><span class="o">=</span><span class="mi">2020</span><span class="p">,</span>
     <span class="n">grant_period_to</span><span class="o">=</span><span class="mi">2023</span><span class="p">,</span>
     <span class="n">results_per_page</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
-    <span class="n">language</span><span class="o">=</span><span class="s2">&quot;ja&quot;</span><span class="p">,</span>
+    <span class="n">language</span><span class="o">=</span><span class="s2">"ja"</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="c1"># 検索結果の処理</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;検索結果: </span><span class="si">{</span><span class="n">projects</span><span class="o">.</span><span class="n">total_results</span><span class="si">}</span><span class="s2">件&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"検索結果: </span><span class="si">{</span><span class="n">projects</span><span class="o">.</span><span class="n">total_results</span><span class="si">}</span><span class="s2">件"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">project</span> <span class="ow">in</span> <span class="n">projects</span><span class="o">.</span><span class="n">projects</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;課題番号: </span><span class="si">{</span><span class="n">project</span><span class="o">.</span><span class="n">award_number</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;課題名: </span><span class="si">{</span><span class="n">project</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;---&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"課題番号: </span><span class="si">{</span><span class="n">project</span><span class="o">.</span><span class="n">award_number</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"課題名: </span><span class="si">{</span><span class="n">project</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"---"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="id8">
 <h3>研究者の検索<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># キーワードで検索</span>
-<span class="n">researchers</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">researchers</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">keyword</span><span class="o">=</span><span class="s2">&quot;田中&quot;</span><span class="p">)</span>
+<span class="n">researchers</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">researchers</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">keyword</span><span class="o">=</span><span class="s2">"田中"</span><span class="p">)</span>
 
 <span class="c1"># 詳細な検索条件を指定</span>
 <span class="n">researchers</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">researchers</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
-    <span class="n">researcher_name</span><span class="o">=</span><span class="s2">&quot;田中&quot;</span><span class="p">,</span>
-    <span class="n">researcher_institution</span><span class="o">=</span><span class="s2">&quot;東京大学&quot;</span><span class="p">,</span>
+    <span class="n">researcher_name</span><span class="o">=</span><span class="s2">"田中"</span><span class="p">,</span>
+    <span class="n">researcher_institution</span><span class="o">=</span><span class="s2">"東京大学"</span><span class="p">,</span>
     <span class="n">results_per_page</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
-    <span class="n">language</span><span class="o">=</span><span class="s2">&quot;ja&quot;</span><span class="p">,</span>
+    <span class="n">language</span><span class="o">=</span><span class="s2">"ja"</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="c1"># 検索結果の処理</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;検索結果: </span><span class="si">{</span><span class="n">researchers</span><span class="o">.</span><span class="n">total_results</span><span class="si">}</span><span class="s2">件&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"検索結果: </span><span class="si">{</span><span class="n">researchers</span><span class="o">.</span><span class="n">total_results</span><span class="si">}</span><span class="s2">件"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">researcher</span> <span class="ow">in</span> <span class="n">researchers</span><span class="o">.</span><span class="n">researchers</span><span class="p">:</span>
     <span class="k">if</span> <span class="n">researcher</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;研究者名: </span><span class="si">{</span><span class="n">researcher</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">full_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"研究者名: </span><span class="si">{</span><span class="n">researcher</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">full_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">affiliation</span> <span class="ow">in</span> <span class="n">researcher</span><span class="o">.</span><span class="n">affiliations</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">affiliation</span><span class="o">.</span><span class="n">institution</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;所属機関: </span><span class="si">{</span><span class="n">affiliation</span><span class="o">.</span><span class="n">institution</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"所属機関: </span><span class="si">{</span><span class="n">affiliation</span><span class="o">.</span><span class="n">institution</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">affiliation</span><span class="o">.</span><span class="n">department</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;部局: </span><span class="si">{</span><span class="n">affiliation</span><span class="o">.</span><span class="n">department</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"部局: </span><span class="si">{</span><span class="n">affiliation</span><span class="o">.</span><span class="n">department</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">affiliation</span><span class="o">.</span><span class="n">job_title</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;職名: </span><span class="si">{</span><span class="n">affiliation</span><span class="o">.</span><span class="n">job_title</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;---&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"職名: </span><span class="si">{</span><span class="n">affiliation</span><span class="o">.</span><span class="n">job_title</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"---"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
